@@ -26,8 +26,8 @@ in {
 		cliphist networkmanagerapplet brightnessctl nautilus loupe mpv
 		zathura zathuraPkgs.zathura_pdf_mupdf zathuraPkgs.zathura_djvu
 		kitty gcc tree-sitter wget ripgrep fd fzf htop lazygit trash-cli
-		fastfetch imagemagick nodejs gnupg
-	]) ++ (with pkgsUnstable; [ neovim pnpm ]);
+		fastfetch imagemagick gnupg
+	]) ++ (with pkgsUnstable; [ neovim ]);
 
 	# theming
 	gtk = {

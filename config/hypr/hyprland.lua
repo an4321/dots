@@ -77,7 +77,7 @@ hl.bind("ALT + bracketright", hl.dsp.layout("consume_or_expel next"))
 
 for i, key in ipairs({"a", "s", "d", "f", "g"}) do
 	hl.bind("ALT + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind("ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind("ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })

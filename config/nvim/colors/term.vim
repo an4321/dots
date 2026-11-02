@@ -69,3 +69,4 @@ hi Tag              ctermfg=4    ctermbg=NONE guifg=Blue     guibg=NONE
 
 " Markdown Headings
 hi Title            ctermfg=1    ctermbg=NONE guifg=Red      guibg=NONE
+hi Underlined cterm=NONE gui=NONE ctermfg=NONE guifg=NONE
