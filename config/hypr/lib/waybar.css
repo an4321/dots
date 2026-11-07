@@ -45,7 +45,7 @@
 #custom-separator {
 	margin: -10px 0;
 	padding-right: 10px;
-	font-size: 28px;
+	font-size: 26px;
 	color: alpha(@fg, 0.4);
 }
 

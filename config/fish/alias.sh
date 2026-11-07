@@ -29,12 +29,6 @@ alias rg="command rg --hidden --smart-case --pretty -g '!{.git,$IGNORE}'"
 alias fd="command fd --hidden --follow --color auto --exclude={.git,$IGNORE}"
 alias rs="command rsync -aPhz --update --exclude={$IGNORE}"
 
-alias run="./run"
-alias pn="pnpm"
-alias px="pnpm dlx"
-alias pr="pnpm run"
-alias pa="pnpm add"
-
 alias lg="lazygit"
 alias gcl="git clone"
 alias gc1="git clone --depth 1"
