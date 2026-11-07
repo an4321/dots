@@ -10,4 +10,8 @@ if [ "$(readlink -f "$TARGET" 2>/dev/null)" != "$DIR" ]; then
 	echo "linked $DIR -> $TARGET"
 fi
 
+if [ "$1" = "update" ]; then
+    nix flake update
+fi
+
 sudo nixos-rebuild switch --flake "$TARGET#nix" --impure
