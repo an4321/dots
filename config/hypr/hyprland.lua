@@ -1,7 +1,7 @@
 hl.monitor({ output = "", mode = "preferred", scale = 1.2 })
 
 hl.on("hyprland.start", function ()
-	hl.exec_cmd("setbg")
+	hl.exec_cmd("setbg restore")
 	hl.exec_cmd("waybar -c ~/.config/hypr/lib/waybar.jsonc -s ~/.config/hypr/lib/waybar.css")
 	hl.exec_cmd("dunst --config ~/.config/hypr/lib/dunstrc")
 	hl.exec_cmd("wl-paste --watch cliphist store")
