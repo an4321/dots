@@ -10,8 +10,8 @@ end)
 
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 8,
+		gaps_in = 4,
+		gaps_out = 6,
 		border_size = 0,
 		resize_on_border = true,
 		layout = "scrolling",
@@ -24,17 +24,16 @@ hl.config({
 	},
 	animations = { enabled = true },
 	scrolling = {
-		column_width = 0.8,
+		column_width = 0.90,
 		focus_fit_method = 0,
 		fullscreen_on_one_column = false,
 	},
 	cursor = { hide_on_key_press = true },
 	input = {
-		kb_layout = "us",
-		follow_mouse = 2,
 		sensitivity = 0,
-		touchpad = { natural_scroll = true },
 		follow_mouse = 1,
+		focus_on_close = 2,
+		touchpad = { natural_scroll = true },
 	},
 	misc = {
 		force_default_wallpaper = 0,
@@ -45,6 +44,8 @@ hl.config({
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move", scale = 2.5 })
 hl.gesture({ fingers = 3, direction = "vertical", action = "workspace", scale = 2.0 })
+
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.1 })
 
 hl.bind("ALT + r", hl.dsp.exec_cmd("rofi -config ~/.config/hypr/lib/rofi.rasi -show run"))
 hl.bind("ALT + v", hl.dsp.exec_cmd("cliphist list | rofi -config ~/.config/hypr/lib/rofi.rasi " ..
@@ -63,10 +64,10 @@ hl.bind("ALT + z", hl.dsp.dpms({ action = "toggle" }))
 hl.bind("ALT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim -g \"$(slurp)\" $f'"))
 hl.bind("ALT + SHIFT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim $f'"))
 
-hl.bind("ALT + h", hl.dsp.focus({ direction = "left" }))
-hl.bind("ALT + l", hl.dsp.focus({ direction = "right" }))
-hl.bind("ALT + k", hl.dsp.focus({ direction = "up" }))
-hl.bind("ALT + j", hl.dsp.focus({ direction = "down" }))
+hl.bind("ALT + h", hl.dsp.layout("focus l"))
+hl.bind("ALT + l", hl.dsp.layout("focus r"))
+hl.bind("ALT + k", hl.dsp.layout("focus d"))
+hl.bind("ALT + j", hl.dsp.layout("focus u"))
 hl.bind("ALT + SHIFT + h", hl.dsp.layout("swapcol l"))
 hl.bind("ALT + SHIFT + l", hl.dsp.layout("swapcol r"))
 

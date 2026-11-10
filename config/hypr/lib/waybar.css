@@ -7,20 +7,20 @@
 	font-family: "JetBrainsMono NF";
 	border: none;
 	background: transparent;
-	font-weight: bold;
 }
 
-#workspaces, #bottom, #tray {
-	background: alpha(@bg, 0.9);
-	border-radius: 0 12px 12px 0;
+#container {
+	color: @fg;
+	font-weight: 600;
+	background: alpha(@bg, 0.6);
+	padding: 8px 1px 8px 3px;
+	border-radius: 12px 0 0 12px;
 	border: 1px solid alpha(@fg, 0.1);
-	border-left: none;
-	padding: 6px 4px;
-	font-size: 20px;
-	margin-bottom: 10px;
+	border-right: none;
 }
 
 #workspaces button {
+	font-size: 20px;
 	padding: 0;
 	transition: all 0.2s ease-in-out;
 	color: alpha(@fg, 0.7);
@@ -38,20 +38,23 @@
 	color: @error;
 }
 #battery.icon {
-	font-size: 32px;
+	font-size: 25px;
+	padding: 4px 0px;
 	margin-bottom: -4px;
 }
 
 #custom-separator {
-	margin: -10px 0;
-	padding-right: 10px;
-	font-size: 26px;
-	color: alpha(@fg, 0.4);
+	margin: -8px 0;
+	padding-right: 9px;
+	font-size: 22px;
+	color: alpha(@fg, 0.25);
 }
 
 tooltip, #tray menu {
-	background: alpha(@bg, 0.9);
+	font-size: 18px;
+	background: @bg;
+	border: 1.5px solid alpha(@fg, 0.1);
 	border-radius: 8px;
-	padding: 1px 2px;
+	padding: 2px 4px;
 	margin-top: 8px;
 }

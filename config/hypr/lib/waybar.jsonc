@@ -1,35 +1,36 @@
 [
 	{
 		"layer": "top",
-		"position": "left",
+		"exclusive": false,
+		"passthrough": false,
+		"position": "right",
 		"orientation": "vertical",
-		"reload_style_on_change": false,
-		"modules-center": [ "tray", "hyprland/workspaces", "group/bottom" ],
-		"group/bottom": {
-			"orientation": "inherit",
-			"modules": [ "group/battery", "clock" ]
+		"reload_style_on_change": true,
+		"modules-center": [ "group/container" ],
+		"group/container": {
+			"orientation": "vertical",
+			"modules": [
+				"hyprland/workspaces",
+				"custom/separator",
+				"tray",
+				"battery#icon",
+				"custom/separator",
+				"clock"
+			]
 		},
 		"hyprland/workspaces": { "format": "{icon}", "all-outputs": true },
-
+		"custom/separator": { "format": "" },
 		"tray": { "icon-size": 28, "spacing": 4 },
-
-		"group/battery": {
-			"orientation": "inherit",
-			"modules": [ "battery#icon", "battery", "custom/separator" ]
-		},
 		"battery#icon": {
 			"events": {
-				"on-discharging-20": "notify-send 'battery low!'",
+				"on-discharging-25": "notify-send 'battery low!'",
 				"on-discharging-10": "notify-send -u critical 'battery critical!'"
 			},
 			"format": "{icon}",
 			"format-charging": "󰂄",
+			"tooltip-format": "Battery: {capacity}%\n{timeTo}",
 			"format-icons": [ "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰁹" ],
-			"interval": 30
 		},
-		"battery": { "format": "{capacity}", "interval": 30 },
-		"custom/separator": { "format": "" },
-
 		"clock": {
 			"format": "{:%H\n%M}",
 			"tooltip-format": "{:%a %b %d, %Y}"
