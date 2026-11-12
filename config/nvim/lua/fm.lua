@@ -629,7 +629,7 @@ local function set_keymaps(buf)
 	map("y", function() mark_clipboard("yank") end)
 	map("p", paste_entries)
 	map("<c-c>", clear_clipboard)
-	map("<c-space>", toggle_preview)
+	map("<tab>", toggle_preview)
 
 	map("c", function()
 		local state = buf_get_state(buf)

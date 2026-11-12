@@ -6,6 +6,7 @@ hl.on("hyprland.start", function ()
 	hl.exec_cmd("dunst --config ~/.config/hypr/lib/dunstrc")
 	hl.exec_cmd("wl-paste --watch cliphist store")
 	hl.exec_cmd("nm-applet")
+	hl.exec_cmd("kitty ~/Desktop")
 end)
 
 hl.config({
@@ -26,7 +27,6 @@ hl.config({
 	scrolling = {
 		column_width = 0.90,
 		focus_fit_method = 0,
-		fullscreen_on_one_column = false,
 	},
 	cursor = { hide_on_key_press = true },
 	input = {
@@ -47,39 +47,32 @@ hl.gesture({ fingers = 3, direction = "vertical", action = "workspace", scale = 
 
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.1 })
 
-hl.bind("ALT + r", hl.dsp.exec_cmd("rofi -config ~/.config/hypr/lib/rofi.rasi -show run"))
-hl.bind("ALT + v", hl.dsp.exec_cmd("cliphist list | rofi -config ~/.config/hypr/lib/rofi.rasi " ..
-	"-dmenu -p cliphist | awk '{print $1}' | xargs -r cliphist decode | wl-copy"))
-hl.bind("ALT + SHIFT + r", hl.dsp.exec_cmd("setbg"))
-hl.bind("ALT + t", hl.dsp.exec_cmd("kitty ~/Desktop"))
-hl.bind("ALT + e", hl.dsp.exec_cmd("kitty nvim ~/Desktop"))
-hl.bind("ALT + p", hl.dsp.exec_cmd("kitty htop"))
-hl.bind("ALT + q", hl.dsp.window.close())
-hl.bind("ALT + w", hl.dsp.exec_cmd("helium"))
-hl.bind("ALT + SHIFT + w", hl.dsp.exec_cmd("helium --incognito"))
-hl.bind("ALT + SHIFT + e", hl.dsp.exec_cmd("nautilus"))
-hl.bind("ALT + space", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("ALT + escape", hl.dsp.exec_cmd("lock"))
-hl.bind("ALT + z", hl.dsp.dpms({ action = "toggle" }))
-hl.bind("ALT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim -g \"$(slurp)\" $f'"))
-hl.bind("ALT + SHIFT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim $f'"))
+hl.bind("ALT + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind("ALT + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind("ALT + h", hl.dsp.layout("focus l"))
 hl.bind("ALT + l", hl.dsp.layout("focus r"))
-hl.bind("ALT + k", hl.dsp.layout("focus d"))
-hl.bind("ALT + j", hl.dsp.layout("focus u"))
 hl.bind("ALT + SHIFT + h", hl.dsp.layout("swapcol l"))
 hl.bind("ALT + SHIFT + l", hl.dsp.layout("swapcol r"))
-
-hl.bind("ALT + i", hl.dsp.layout("colresize +0.1"))
-hl.bind("ALT + u", hl.dsp.layout("colresize -0.1"))
-hl.bind("ALT + bracketleft", hl.dsp.layout("consume_or_expel prev"))
-hl.bind("ALT + bracketright", hl.dsp.layout("consume_or_expel next"))
 
 for i, key in ipairs({"a", "s", "d", "f", "g"}) do
 	hl.bind("ALT + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind("ALT + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
+
+hl.bind("ALT + r", hl.dsp.exec_cmd("rofi -config ~/.config/hypr/lib/rofi.rasi -show run"))
+hl.bind("ALT + v", hl.dsp.exec_cmd("cliphist list | rofi -config ~/.config/hypr/lib/rofi.rasi " ..
+	"-dmenu -p cliphist | awk '{print $1}' | xargs -r cliphist decode | wl-copy"))
+hl.bind("ALT + SHIFT + r", hl.dsp.exec_cmd("setbg"))
+hl.bind("ALT + e", hl.dsp.exec_cmd("kitty ~/Desktop"))
+hl.bind("ALT + q", hl.dsp.window.close())
+hl.bind("ALT + w", hl.dsp.exec_cmd("helium"))
+hl.bind("ALT + SHIFT + w", hl.dsp.exec_cmd("helium --incognito"))
+hl.bind("ALT + SHIFT + e", hl.dsp.exec_cmd("nautilus"))
+hl.bind("ALT + escape", hl.dsp.exec_cmd("lock"))
+hl.bind("ALT + z", hl.dsp.dpms({ action = "toggle" }))
+hl.bind("ALT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim -g \"$(slurp)\" $f'"))
+hl.bind("ALT + SHIFT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim $f'"))
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
@@ -100,8 +93,8 @@ hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
 hl.animation({ leaf = "global", enabled = true, speed = 2, bezier = "snappy" })
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "popin 96%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 1, bezier = "quick", style = "popin 96%" })
-hl.animation({ leaf = "fade", enabled = true, speed = 1.5, bezier = "quick" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 1, bezier = "easeOutQuint" })
+hl.animation({ leaf = "fade", enabled = false })
+hl.animation({ leaf = "fadeIn", enabled = false })
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 1, bezier = "linear" })
 hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "snappy" })
 hl.animation({ leaf = "layersIn", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "fade" })

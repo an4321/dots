@@ -13,7 +13,7 @@
 	color: @fg;
 	font-weight: 600;
 	background: alpha(@bg, 0.6);
-	padding: 8px 1px 8px 3px;
+	padding: 6px 1px 6px 3px;
 	border-radius: 12px 0 0 12px;
 	border: 1px solid alpha(@fg, 0.1);
 	border-right: none;
