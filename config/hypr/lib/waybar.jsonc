@@ -20,7 +20,7 @@
 		},
 		"hyprland/workspaces": { "format": "{icon}", "all-outputs": true },
 		"custom/separator": { "format": "" },
-		"tray": { "icon-size": 28, "spacing": 4 },
+		"tray": { "icon-size": 28 },
 		"battery#icon": {
 			"events": {
 				"on-discharging-25": "notify-send 'battery low!'",

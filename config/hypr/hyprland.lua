@@ -25,7 +25,7 @@ hl.config({
 	},
 	animations = { enabled = true },
 	scrolling = {
-		column_width = 0.90,
+		column_width = 0.92,
 		focus_fit_method = 0,
 	},
 	cursor = { hide_on_key_press = true },
@@ -40,12 +40,16 @@ hl.config({
 		disable_hyprland_logo = true,
 		focus_on_activate = true,
 	},
+	xwayland = {
+		force_zero_scaling = true,
+	},
 })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move", scale = 2.5 })
 hl.gesture({ fingers = 3, direction = "vertical", action = "workspace", scale = 2.0 })
 
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.1 })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_in = 0 })
 
 hl.bind("ALT + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("ALT + mouse:273", hl.dsp.window.resize(), { mouse = true })
@@ -73,6 +77,7 @@ hl.bind("ALT + escape", hl.dsp.exec_cmd("lock"))
 hl.bind("ALT + z", hl.dsp.dpms({ action = "toggle" }))
 hl.bind("ALT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim -g \"$(slurp)\" $f'"))
 hl.bind("ALT + SHIFT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim $f'"))
+hl.bind("ALT + M", hl.dsp.window.fullscreen({ action = "toggle" }))
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
