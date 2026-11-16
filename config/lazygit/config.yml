@@ -18,5 +18,10 @@ os:
   edit: 'e {{filename}}'
   editAtLine: 'e +{{line}} {{filename}}'
 
+keybinding:
+  files:
+    commitChanges: 'C'
+    commitChangesWithEditor: 'c'
+
 promptToReturnFromSubprocess: false
 disableStartupPopups: false
