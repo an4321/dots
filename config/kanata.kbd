@@ -9,9 +9,9 @@
 
 (deflayer default
 	tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-	@cap a    s    d    f    g    h    j    k    l    @smi '    ret
+	@cap a    s    d    f    g    h    j    k    l    ;    '    ret
 	lsft z    x    c    v    b    n    m    ,    .    /    rsft
-	lctl lmet @la            spc            @ra  rmet rctl
+	lctl @lm  @la            spc            @ra  rmet rctl
 )
 
 (deflayer arrow
@@ -25,5 +25,5 @@
 	la (tap-hold-press 150 150 bspc lalt)
 	ra (tap-hold-press 150 150 ret rctl)
 	cap (tap-hold-press 150 150 esc (layer-toggle arrow))
-	smi (tap-hold-press 150 150 ; (layer-toggle arrow))
+	lm (tap-hold-press 150 150 A-r (layer-toggle arrow))
 )
