@@ -1,12 +1,12 @@
 source ~/.config/fish/alias.sh
 source ~/.config/fish/jump.fish
-fish_hybrid_key_bindings
 set -gx fish_greeting
 set -gx LC_ALL en_US.UTF-8
 set -gx EDITOR nvim
 set -gx MANPAGER "nvim +Man!"
 set -gx FZF_DEFAULT_OPTS "--cycle --reverse --no-separator --scroll-off=3 --prompt ' > ' --pointer ' ' --marker='* ' -m --color=bg+:yellow,hl+:0,prompt:yellow,fg+:black,gutter:-1,border:yellow --bind='ctrl-space:toggle-preview,ctrl-h:backward-kill-word,ctrl-bs:backward-kill-word,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-o:execute(xdg-open {} >/dev/null 2>&1 &),ctrl-v:toggle-all'"
-set -gx IGNORE "node_modules,.next,.svelte-kit,__pycache__,.venv,.cache,.bun,.npm,.local/share"
+set -gx IGNORE "node_modules,.svelte-kit,__pycache__,.venv,.cache,.bun,.npm,.local/share"
+fish_hybrid_key_bindings
 
 bind H beginning-of-line
 bind L end-of-line
