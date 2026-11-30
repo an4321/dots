@@ -23,15 +23,11 @@ hl.config({
 		inactive_opacity = 0.9,
 		blur = { size = 3 },
 	},
-	animations = { enabled = true },
 	scrolling = {
-		column_width = 0.92,
-		focus_fit_method = 0,
+		column_width = 0.94,
+		explicit_column_widths = "0.5,0.94,1"
 	},
-	cursor = { hide_on_key_press = true },
 	input = {
-		sensitivity = 0,
-		follow_mouse = 1,
 		focus_on_close = 2,
 		touchpad = { natural_scroll = true },
 	},
@@ -40,9 +36,8 @@ hl.config({
 		disable_hyprland_logo = true,
 		focus_on_activate = true,
 	},
-	xwayland = {
-		force_zero_scaling = true,
-	},
+	cursor = { hide_on_key_press = true },
+	xwayland = { force_zero_scaling = true },
 })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move", scale = 2.5 })
@@ -77,7 +72,7 @@ hl.bind("ALT + escape", hl.dsp.exec_cmd("lock"))
 hl.bind("ALT + z", hl.dsp.dpms({ action = "toggle" }))
 hl.bind("ALT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim -g \"$(slurp)\" $f'"))
 hl.bind("ALT + SHIFT + c", hl.dsp.exec_cmd("sh -c 'f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png; grim $f'"))
-hl.bind("ALT + M", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind("ALT + M", hl.dsp.layout("colresize +conf"))
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })

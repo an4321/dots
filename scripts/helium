@@ -23,7 +23,7 @@ StartupWMClass=helium
 """
 
 switch $argv[1]
-	case "i" "install"
+	case "i" "install" "u" "update"
 		set url (curl -s "https://api.github.com/repos/imputnet/helium-linux/releases/latest" \
 			| grep -m 1 "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
 

@@ -16,27 +16,27 @@ hi StatusLineTerm   cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE gui
 hi StatusLineTermNC cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
 
 " Line Numbers -> Dark Gray (8)
-hi LineNr           ctermfg=0    ctermbg=NONE guifg=Black guibg=NONE
-hi CursorLineNr     ctermfg=0    ctermbg=NONE guifg=Black guibg=NONE
+hi LineNr           ctermfg=8    ctermbg=NONE guifg=Black guibg=NONE
+hi CursorLineNr     ctermfg=8    ctermbg=NONE guifg=Black guibg=NONE
 
 " Tab character / listchars (>, etc.) -> Dark Gray (8)
-hi Whitespace       ctermfg=0    ctermbg=NONE guifg=Black guibg=NONE
-hi NonText          ctermfg=0    ctermbg=NONE guifg=Black guibg=NONE
-hi SpecialKey       ctermfg=0    ctermbg=NONE guifg=Black guibg=NONE
+hi Whitespace       ctermfg=8    ctermbg=NONE guifg=Black guibg=NONE
+hi NonText          ctermfg=8    ctermbg=NONE guifg=Black guibg=NONE
+hi SpecialKey       ctermfg=8    ctermbg=NONE guifg=Black guibg=NONE
 
 " Completion Box & Wildmenu
 hi Pmenu            cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE  guibg=NONE
-hi PmenuSel         cterm=NONE gui=NONE ctermfg=0    ctermbg=3    guifg=White guibg=Yellow
+hi PmenuSel         cterm=NONE gui=NONE ctermfg=8    ctermbg=3    guifg=White guibg=Yellow
 hi PmenuKind        cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE  guibg=NONE
 hi PmenuKindSel     cterm=NONE gui=NONE ctermfg=15   ctermbg=3    guifg=White guibg=Yellow
 hi PmenuExtra       cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE  guibg=NONE
 hi PmenuExtraSel    cterm=NONE gui=NONE ctermfg=15   ctermbg=3    guifg=White guibg=Yellow
 hi PmenuSbar        cterm=NONE gui=NONE ctermfg=NONE ctermbg=NONE guifg=NONE  guibg=NONE
 hi PmenuThumb       cterm=NONE gui=NONE ctermfg=NONE ctermbg=3    guifg=NONE  guibg=Yellow
-hi WildMenu         cterm=NONE gui=NONE ctermfg=0    ctermbg=3    guifg=Black guibg=Yellow
+hi WildMenu         cterm=NONE gui=NONE ctermfg=8    ctermbg=3    guifg=Black guibg=Yellow
 
 " Bracket Matching -> Black FG (0), Yellow BG (3), No Underline
-hi MatchParen       cterm=NONE gui=NONE ctermfg=0 ctermbg=1 guifg=Black guibg=Red
+hi MatchParen       cterm=NONE gui=NONE ctermfg=8 ctermbg=1 guifg=Black guibg=Red
 
 " Syntax Rules
 hi Comment          ctermfg=6    ctermbg=NONE guifg=Cyan     guibg=NONE

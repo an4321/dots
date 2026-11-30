@@ -1,0 +1,15 @@
+! Oct 23, 2026 https://gemini.google.com
+gemini.google.com##.ng-star-inserted.mat-badge-hidden.mat-badge-small.mat-badge-after.mat-badge-above.mat-badge-overlap.mat-unthemed.mat-mdc-unelevated-button.mdc-button--unelevated.mat-badge.mat-mdc-button-base.mdc-button > .mat-focus-indicator
+gemini.google.com##.ng-star-inserted.adv-upsell.buttons-container
+
+! Oct 26, 2026 https://excalidraw.com
+excalidraw.com##.plus-banner
+
+! Remove YouTube Live Chat and restore full-width Theater Mode
+youtube.com##ytd-watch-flexy[live-chat-present-and-expanded] #columns:style(padding-right: 0px !important;)
+youtube.com###chat-container, ytd-watch-flexy[live-chat-present-and-expanded] #panels-full-bleed-container
+
+! Block YouTube Shorts grid sections & menu items
+youtube.com##ytd-rich-section-renderer:has(#rich-shelf-header-container:has(#title:has-text(Shorts)))
+youtube.com##ytd-reel-shelf-renderer
+youtube.com##a[title="Shorts"]

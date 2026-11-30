@@ -25,9 +25,8 @@ test ! -f "$wall" && echo "error: invalid wallpaper" && exit 1
 
 set portrait false
 if command -v identify >/dev/null 2>&1
-	if test (identify -format "%[fx:w/h]" "$wall") -lt 1
-		set portrait true
-	end
+	test (identify -format "%[fx:w/h]" "$wall") -lt 1.1
+	and set portrait true
 end
 
 # set the wallpaper
