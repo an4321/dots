@@ -21,7 +21,6 @@ vim.cmd [[ au TextYankPost * silent! lua vim.hl.on_yank() ]]
 vim.cmd [[ au BufReadPost * if line("'\"") >= 1 && line("'\"") <= line("$") | exe "normal! g`\"" | endif ]]
 
 vim.pack.add({
-	'https://github.com/ibhagwan/fzf-lua',
 	'https://github.com/lewis6991/gitsigns.nvim',
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/mason-org/mason.nvim',
@@ -32,6 +31,7 @@ vim.pack.add({
 })
 
 require('fm').setup()
+require('fzf').setup()
 require('tree-sitter-manager').setup({ auto_install = true })
 vim.schedule(function()
 	require('gitsigns')
@@ -41,9 +41,6 @@ vim.schedule(function()
 	vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
 end)
 
-vim.keymap.set({'n', 'v', 'i', 't'}, '<c-j>', '<cmd>FzfLua buffers<cr>')
-vim.keymap.set({'n', 'v', 'i', 't'}, '<c-k>', '<cmd>FzfLua files<cr>')
-vim.keymap.set({'n', 'v', 'i', 't'}, '<c-g>', '<cmd>FzfLua live_grep<cr>')
 vim.keymap.set('n', '<space><tab>', '<cmd>Gitsigns preview_hunk<cr>')
 vim.keymap.set('n', '[g', '<cmd>Gitsigns prev_hunk<cr>')
 vim.keymap.set('n', ']g', '<cmd>Gitsigns next_hunk<cr>')
