@@ -769,17 +769,22 @@ function M.setup(opts)
 	vim.g.loaded_netrwPlugin = 1
 
 	-- open automatically on directories
-	vim.api.nvim_create_autocmd("VimEnter", {
-		once = true,
-		callback = function()
-			local arg = vim.fn.argv(0)
-			if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
-				vim.cmd.cd(arg)
-				vim.cmd("bwipeout")
-				vim.schedule(function() M.open() end)
-			end
+	api.nvim_create_autocmd("BufEnter", {
+		group = api.nvim_create_augroup("FmHijackDir", { clear = true }),
+		callback = function(ev)
+			local name = api.nvim_buf_get_name(ev.buf)
+			if name == "" then return end
+			if vim.bo[ev.buf].filetype == "fm" then return end
+			if fn.isdirectory(name) ~= 1 then return end
+			vim.schedule(function()
+				if api.nvim_buf_is_valid(ev.buf) then
+					api.nvim_buf_delete(ev.buf, { force = true })
+				end
+				M.open(name)
+			end)
 		end,
 	})
+
 end
 
 return M
