@@ -10,12 +10,14 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.signcolumn = 'yes'
 vim.opt.winborder = 'rounded'
+vim.opt.foldmethod = "marker"
 vim.opt.nrformats = vim.opt.nrformats + { 'unsigned' }
 vim.schedule(function() vim.opt.clipboard = 'unnamedplus' end)
 vim.cmd.colorscheme 'term'
 
 vim.cmd [[ au FileType help,man only ]]
 vim.cmd [[ au TermOpen * setlocal nospell | startinsert ]]
+vim.cmd [[ au TextYankPost * silent! lua vim.hl.on_yank() ]]
 vim.cmd [[ au BufReadPost * if line("'\"") >= 1 && line("'\"") <= line("$") | exe "normal! g`\"" | endif ]]
 
 vim.pack.add({
@@ -42,7 +44,7 @@ end)
 vim.keymap.set({'n', 'v', 'i', 't'}, '<c-j>', '<cmd>FzfLua buffers<cr>')
 vim.keymap.set({'n', 'v', 'i', 't'}, '<c-k>', '<cmd>FzfLua files<cr>')
 vim.keymap.set({'n', 'v', 'i', 't'}, '<c-g>', '<cmd>FzfLua live_grep<cr>')
-vim.keymap.set('n', '<tab>', '<cmd>Gitsigns preview_hunk<cr>')
+vim.keymap.set('n', '<space><tab>', '<cmd>Gitsigns preview_hunk<cr>')
 vim.keymap.set('n', '[g', '<cmd>Gitsigns prev_hunk<cr>')
 vim.keymap.set('n', ']g', '<cmd>Gitsigns next_hunk<cr>')
 
@@ -69,6 +71,7 @@ vim.keymap.set('n', '<space>r', [[:%s/\<<c-r><c-w>\>/<c-r><c-w>/gI<Left><Left><L
 vim.keymap.set('n', '<space>=', function() vim.lsp.buf.format({ async = true }) end)
 vim.keymap.set('n', '<space>d', function() vim.diagnostic.jump({ count = 1, float = true }) end)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
+vim.keymap.set('n', '<tab>', 'za')
 
 -- status-line
 vim.opt.cmdheight = 0
