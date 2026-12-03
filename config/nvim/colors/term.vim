@@ -36,7 +36,7 @@ hi PmenuThumb       cterm=NONE gui=NONE ctermfg=NONE ctermbg=3    guifg=NONE  gu
 hi WildMenu         cterm=NONE gui=NONE ctermfg=8    ctermbg=3    guifg=Black guibg=Yellow
 
 " Bracket Matching -> Black FG (0), Yellow BG (3), No Underline
-hi MatchParen       cterm=NONE gui=NONE ctermfg=8 ctermbg=1 guifg=Black guibg=Red
+hi MatchParen       cterm=NONE gui=NONE ctermfg=0 ctermbg=4 guifg=Black guibg=Red
 
 " Syntax Rules
 hi Comment          ctermfg=6    ctermbg=NONE guifg=Cyan     guibg=NONE
@@ -62,7 +62,7 @@ hi Statement        ctermfg=NONE ctermbg=NONE guifg=NONE     guibg=NONE
 hi Type             ctermfg=4    ctermbg=NONE guifg=Blue     guibg=NONE
 hi PreProc          ctermfg=NONE ctermbg=NONE guifg=NONE     guibg=NONE
 hi Special          ctermfg=NONE ctermbg=NONE guifg=NONE     guibg=NONE
-hi Delimiter        ctermfg=8    ctermbg=NONE guifg=DarkGray guibg=NONE
+hi Delimiter        ctermfg=15   ctermbg=NONE guifg=DarkGray guibg=NONE
 
 " HTML Tags
 hi Tag              ctermfg=4    ctermbg=NONE guifg=Blue     guibg=NONE

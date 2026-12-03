@@ -41,10 +41,6 @@ vim.schedule(function()
 	vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
 end)
 
-vim.keymap.set('n', '<space><tab>', '<cmd>Gitsigns preview_hunk<cr>')
-vim.keymap.set('n', '[g', '<cmd>Gitsigns prev_hunk<cr>')
-vim.keymap.set('n', ']g', '<cmd>Gitsigns next_hunk<cr>')
-
 for _, i in ipairs({ '()', '[]', '{}', '""', '``' }) do
 	vim.keymap.set('i', i:sub(1,1), i .. '<left>')
 end
@@ -69,6 +65,9 @@ vim.keymap.set('n', '<space>=', function() vim.lsp.buf.format({ async = true }) 
 vim.keymap.set('n', '<space>d', function() vim.diagnostic.jump({ count = 1, float = true }) end)
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
 vim.keymap.set('n', '<tab>', 'za')
+vim.keymap.set('n', '<space><tab>', '<cmd>Gitsigns preview_hunk<cr>')
+vim.keymap.set('n', '[g', '<cmd>Gitsigns prev_hunk<cr>')
+vim.keymap.set('n', ']g', '<cmd>Gitsigns next_hunk<cr>')
 
 -- status-line
 vim.opt.cmdheight = 0
