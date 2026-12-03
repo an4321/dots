@@ -119,51 +119,137 @@ local function open_term(cmd, on_done, cleanup)
 					api.nvim_set_current_win(origin)
 				end
 				if ok and result[1] and result[1] ~= "" then
-					on_done(result[1])
+					-- hand over every selected line so pickers can act on multi-selections
+					local sels = {}
+					for _, line in ipairs(result) do
+						if line ~= "" then
+							sels[#sels + 1] = line
+						end
+					end
+					on_done(sels[1], sels)
 				end
 			end)
 		end,
 	})
 
 	vim.cmd("startinsert")
+	return win, buf
 end
 
 -- ───────────────────────── pickers ─────────────────────────
 
-function M.buffers()
-	local cur = api.nvim_get_current_buf()
+-- listed buffers as fzf input lines: "<bufnr>\t<display>"; fzf shows field 2 only
+local function buffer_lines(exclude)
 	local infos = fn.getbufinfo({ buflisted = 1 })
 	table.sort(infos, function(a, b)
 		return a.lastused > b.lastused
 	end)
-
 	local lines = {}
 	for _, info in ipairs(infos) do
-		if info.bufnr ~= cur then
+		if not exclude[info.bufnr] then
 			local name = info.name ~= "" and fn.fnamemodify(info.name, ":~:.") or "[No Name]"
 			local flag = info.changed == 1 and " [+]" or ""
-			-- "<bufnr>\t<display>"; fzf only shows field 2, we parse field 1 back out
 			lines[#lines + 1] = info.bufnr .. "\t" .. name .. flag
 		end
 	end
+	return lines
+end
+
+-- called over RPC by fzf's <c-x> binding: drop the buffer, then rewrite the picker's
+-- source file so the following `reload` shows the updated list
+function M._close_buffer(nr)
+	local state = M._buffers
+	nr = tonumber(nr)
+	if not state or not api.nvim_buf_is_valid(state.term) then
+		return 0
+	end
+	if not nr or not api.nvim_buf_is_valid(nr) then
+		return 0
+	end
+	if vim.bo[nr].modified then
+		-- any prompt would be swallowed by the terminal, so refuse instead of discarding
+		vim.notify("fzf.lua: buffer has unsaved changes", vim.log.levels.WARN)
+		return 0
+	end
+	if not pcall(api.nvim_buf_delete, nr, { force = false }) then
+		return 0
+	end
+	fn.writefile(buffer_lines({ [state.origin] = true, [state.term] = true }), state.infile)
+	return 1
+end
+
+-- an address we can talk to nvim over; started on demand and cached (serverstart
+-- returns an empty string once a server already exists)
+local cached_addr
+local function server_addr()
+	if cached_addr then
+		return cached_addr
+	end
+	if fn.serverlist and #fn.serverlist() > 0 then
+		cached_addr = fn.serverlist()[1]
+		return cached_addr
+	end
+	local ok, addr = pcall(fn.serverstart)
+	if ok and addr and addr ~= "" then
+		cached_addr = addr
+		return addr
+	end
+end
+
+function M.buffers()
+	local origin = api.nvim_get_current_buf()
+	local lines = buffer_lines({ [origin] = true })
 	if #lines == 0 then
 		vim.notify("fzf.lua: no other buffers", vim.log.levels.INFO)
 		return
 	end
-
 	local infile = fn.tempname()
 	fn.writefile(lines, infile)
 
-	open_term(
-		"cat " .. fn.shellescape(infile) .. " | " .. fzf_cmd("--delimiter='\\t' --with-nth=2.."),
+	local addr = server_addr()
+	local bind = ""
+	local header = ""
+	local script = fn.tempname()
+	if addr then
+		-- A script keeps the bufnr as $1 instead of tangling quotes through fzf's own `sh -c`.
+		-- {1} is fzf's first-field placeholder: the bufnr of the entry under the cursor.
+		-- the expr is double-quoted so sh expands $1; it holds no double quotes itself
+		local expr = "luaeval('require[[fzf]]._close_buffer(_A)', $1)"
+		fn.writefile({
+			"#!/bin/sh",
+			"exec "
+				.. fn.shellescape(vim.v.progpath)
+				.. " --server "
+				.. fn.shellescape(addr)
+				.. " --remote-expr "
+				.. '"'
+				.. expr
+				.. '"',
+		}, script)
+		fn.setfperm(script, "rwx------")
+		local value = "ctrl-x:execute-silent("
+			.. fn.shellescape(script)
+			.. " {1})+reload(cat "
+			.. fn.shellescape(infile)
+			.. ")"
+		bind = " --bind=" .. fn.shellescape(value)
+		-- single-quoted so fzf passes the text through untouched; the header is a plain string
+		header = " --header='<c-x> to close buffer'"
+	else
+		vim.notify("fzf.lua: no rpc server, <c-x> close unavailable", vim.log.levels.WARN)
+	end
+
+	local _, term = open_term(
+		"cat " .. fn.shellescape(infile) .. " | " .. fzf_cmd("--delimiter='\\t' --with-nth=2.." .. header .. bind),
 		function(sel)
 			local nr = tonumber(sel:match("^(%d+)\t"))
 			if nr and api.nvim_buf_is_valid(nr) then
 				api.nvim_win_set_buf(0, nr)
 			end
 		end,
-		{ infile }
+		{ infile, script }
 	)
+	M._buffers = { infile = infile, origin = origin, term = term }
 end
 
 local function files_source()
@@ -182,7 +268,16 @@ function M.files()
 		vim.notify("fzf.lua: need `fd` or `rg` for file search", vim.log.levels.ERROR)
 		return
 	end
-	open_term(source .. " | " .. fzf_cmd(), function(sel)
+	open_term(source .. " | " .. fzf_cmd("--multi"), function(sel, sels)
+		if #sels > 1 then
+			local items = {}
+			for _, path in ipairs(sels) do
+				items[#items + 1] = { filename = path }
+			end
+			fn.setqflist(items, "r")
+			vim.cmd("copen")
+			return
+		end
 		vim.cmd.edit(fn.fnameescape(sel))
 	end)
 end
@@ -197,18 +292,37 @@ function M.grep()
 	local rg = "rg --line-number --column --no-heading --color=always --smart-case --hidden"
 		.. " --glob '!.git' -e {q} || true"
 	local cmd = fzf_cmd(
-		"--ansi --disabled --delimiter=: --nth=4.. "
+		"--ansi --disabled --multi --delimiter=: --nth=4.. "
 			.. "--bind="
 			.. fn.shellescape("change:reload:" .. rg)
 	)
-	open_term(cmd, function(sel)
-		sel = strip_ansi(sel) -- fzf --ansi keeps the escape codes in its output
-		local file, lnum, col = sel:match("^(.-):(%d+):(%d+):")
-		if file then
-			vim.cmd.edit(fn.fnameescape(file))
-			api.nvim_win_set_cursor(0, { tonumber(lnum), tonumber(col) - 1 })
-			vim.cmd("normal! zvzz")
+	open_term(cmd, function(sel, sels)
+		local items = {}
+		for _, line in ipairs(sels) do
+			line = strip_ansi(line) -- fzf --ansi keeps the escape codes in its output
+			-- "path:lnum:col:the line"; the text is everything after the third colon
+			local file, lnum, col, text = line:match("^(.-):(%d+):(%d+):(.*)$")
+			if file then
+				items[#items + 1] = {
+					filename = file,
+					lnum = tonumber(lnum),
+					col = tonumber(col),
+					text = (text or ""):gsub("^%s+", ""),
+				}
+			end
 		end
+		if #items == 0 then
+			return
+		end
+		if #items == 1 then
+			local it = items[1]
+			vim.cmd.edit(fn.fnameescape(it.filename))
+			api.nvim_win_set_cursor(0, { it.lnum, it.col - 1 })
+			vim.cmd("normal! zvzz")
+			return
+		end
+		fn.setqflist(items, "r")
+		vim.cmd("copen")
 	end)
 end
 
