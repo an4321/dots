@@ -617,7 +617,6 @@ local function set_keymaps(buf)
 	map("-", go_up)
 	map(".", toggle_hidden)
 	map("o", system_open)
-	map("gx", system_open)
 	map("s", toggle_select)
 	map("<esc>", unselect_all)
 	map("v", invert_selection)
@@ -635,13 +634,6 @@ local function set_keymaps(buf)
 		local state = buf_get_state(buf)
 		vim.cmd.cd(state.path)
 		print("cd " .. state.path)
-		-- set dir to title
-		local dir_name = vim.fs.basename(state.path)
-		if os.getenv("TMUX") then
-			fn.system(string.format("tmux rename-window '%s'", dir_name))
-		else
-			io.write(string.format("\027]0;nvim: %s\007", dir_name))
-		end
 	end)
 
 	-- open terminal
@@ -714,35 +706,6 @@ function M.setup(opts)
 	api.nvim_set_hl(0, "FmSelect", { link = "Visual", default = true })
 
 	vim.keymap.set('n', '-', '<cmd>Fm<cr>')
-
-	-- map 'gf' in normal mode to open directories in FM
-	vim.keymap.set("n", "gf", function()
-		local cfile = fn.expand("<cfile>")
-		if cfile and cfile ~= "" then
-			local target = fn.fnamemodify(cfile, ":p"):gsub("/$", "")
-			if fn.isdirectory(target) == 1 then
-				M.open(target)
-				return
-			end
-		end
-		vim.cmd("normal! gf")
-	end, { desc = "Open directory under cursor in FM" })
-
-	-- extenf 'gx' to work for file relative paths
-	vim.keymap.set('n', 'gx', function()
-		local cfile = vim.fn.expand('<cfile>')
-		local dir = vim.fn.expand('%:p:h')
-
-		local function exists(path)
-			return vim.fn.filereadable(path) == 1 or vim.fn.isdirectory(path) == 1
-		end
-
-		local path = vim.fn.expand(cfile)
-		if not exists(path) then path = dir .. '/' .. cfile end
-		if exists(path) then cfile = vim.fn.fnamemodify(path, ':p') end
-
-		vim.ui.open(cfile)
-	end, { desc = 'Open file or URL' })
 
 	api.nvim_create_user_command("Fm", function(cmd_opts)
 		local dir = nil
