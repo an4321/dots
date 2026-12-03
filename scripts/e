@@ -1,9 +1,48 @@
 #!/usr/bin/env fish
 
-if test (count $argv) -eq 0
-	exec nvim .
-else if set -q NVIM; and test -n "$NVIM"
-	nvim --server "$NVIM" --remote (realpath -m $argv 2>/dev/null)
-else
-	exec nvim $argv
+function die; echo "error: $argv" >&2; exit 1; end
+
+function switch_nvim
+	command mkdir -p ~/.local/bin ~/.local/share/applications
+	cd ~/.local
+
+	if test $argv
+		command curl -LO "$argv" || die "running curl"
+		command tar xzf nvim-linux-x86_64.tar.gz || die "extracting"
+		command rm -rf nvim-linux-x86_64.tar.gz
+		test -e nvim-old && command rm -rf nvim-old
+		test -e nvim && command mv nvim nvim-old
+		command mv ./nvim-linux-x86_64 nvim
+	else
+		test -e nvim -a -e nvim-old || die "things are missing"
+		mv nvim nvim-tmp && mv nvim-old nvim && mv nvim-tmp nvim
+	end
+
+	command ln -sf ~/.local/nvim/bin/nvim ~/.local/bin/nvim
+	command ln -sf ~/.local/nvim/share/applications/nvim.desktop ~/.local/share/applications/
+end
+
+switch "$argv"
+	case ""
+		exec nvim .
+	case "switch" "s"
+		switch_nvim
+	case "download" "d"
+		switch_nvim "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz"
+	case "beta" "b"
+		switch_nvim "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz"
+	case "*"
+		if set -q NVIM && test -n "$NVIM"
+			# for: e +line
+			if test (count $argv) -ge 2; and string match -qr '^\+\d+$' -- "$argv[1]"
+				set line (string sub -s 2 -- "$argv[1]")
+				set file (string join " " -- $argv[2..-1])
+				nvim --server "$NVIM" --remote "$file"
+				nvim --server "$NVIM" --remote-expr "nvim_win_set_cursor(0, [$line, 0])"
+			else
+				nvim --server "$NVIM" --remote $argv
+			end
+		else
+			exec nvim $argv
+		end
 end
