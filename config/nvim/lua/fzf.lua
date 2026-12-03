@@ -65,7 +65,7 @@ end
 local function start_job(cmd, opts)
 	-- run through sh so pipes/redirects work even if 'shell' is fish/nu/etc.
 	local argv = { "sh", "-c", cmd }
-	if vim.fn.has("nvim-0.11") == 1 then
+	if fn.has("nvim-0.11") == 1 then
 		opts.term = true
 		return fn.jobstart(argv, opts)
 	end
@@ -268,18 +268,26 @@ function M.files()
 		vim.notify("fzf.lua: need `fd` or `rg` for file search", vim.log.levels.ERROR)
 		return
 	end
-	open_term(source .. " | " .. fzf_cmd("--multi"), function(sel, sels)
-		if #sels > 1 then
-			local items = {}
-			for _, path in ipairs(sels) do
-				items[#items + 1] = { filename = path }
+	open_term(
+		source
+			.. " | "
+			.. fzf_cmd(
+				"--multi --preview-window=right:60% "
+					.. [[--preview='sh -c "if [ -d {} ]; then ls -goAh --group-directories-first --color=always {}; else cat {} 2>/dev/null; fi"']]
+			),
+		function(sel, sels)
+			if #sels > 1 then
+				local items = {}
+				for _, path in ipairs(sels) do
+					items[#items + 1] = { filename = path }
+				end
+				fn.setqflist(items, "r")
+				vim.cmd("copen")
+				return
 			end
-			fn.setqflist(items, "r")
-			vim.cmd("copen")
-			return
+			vim.cmd.edit(fn.fnameescape(sel))
 		end
-		vim.cmd.edit(fn.fnameescape(sel))
-	end)
+	)
 end
 
 function M.grep()
