@@ -95,7 +95,7 @@ local function open_term(cmd, on_done, cleanup)
 	vim.wo[win].foldcolumn = "0"
 	vim.wo[win].cursorline = false
 	vim.wo[win].list = false
-	vim.wo[win].statusline = " fzf"
+	vim.wo[win].statusline = "[fzf]"
 
 	-- let fzf receive keys it uses itself (<c-j>/<c-k> = down/up, <c-g> = abort)
 	-- instead of re-triggering our global mappings from inside the terminal
@@ -272,7 +272,7 @@ function M.files()
 		source
 			.. " | "
 			.. fzf_cmd(
-				"--multi --preview-window=right:60% "
+				"--multi --preview-window=right:55% "
 					.. [[--preview='sh -c "if [ -d {} ]; then ls -goAh --group-directories-first --color=always {}; else cat {} 2>/dev/null; fi"']]
 			),
 		function(sel, sels)
