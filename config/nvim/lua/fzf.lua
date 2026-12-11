@@ -274,6 +274,7 @@ function M.files()
 			.. fzf_cmd(
 				"--multi --preview-window=right:55% "
 					.. [[--preview='sh -c "if [ -d {} ]; then ls -goAh --group-directories-first --color=always {}; else cat {} 2>/dev/null; fi"']]
+					.. " --bind=" .. fn.shellescape("ctrl-o:execute-silent(xdg-open {} 2>/dev/null)")
 			),
 		function(sel, sels)
 			if #sels > 1 then
