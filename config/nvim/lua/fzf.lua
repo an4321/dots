@@ -95,7 +95,7 @@ local function open_term(cmd, on_done, cleanup)
 	vim.wo[win].foldcolumn = "0"
 	vim.wo[win].cursorline = false
 	vim.wo[win].list = false
-	vim.wo[win].statusline = "[fzf]"
+	vim.wo[win].statusline = " fzf: " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
 
 	-- let fzf receive keys it uses itself (<c-j>/<c-k> = down/up, <c-g> = abort)
 	-- instead of re-triggering our global mappings from inside the terminal
