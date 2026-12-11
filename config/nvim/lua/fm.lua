@@ -545,6 +545,7 @@ local function bulk_rename()
 
 	local r_buf = api.nvim_create_buf(false, true)
 	api.nvim_set_current_buf(r_buf)
+	vim.wo.spell = true
 
 	local clean_lines = {}
 	for i, line in ipairs(state.cached_lines) do
@@ -556,6 +557,11 @@ local function bulk_rename()
 
 	vim.bo[r_buf].buftype = "acwrite"
 	api.nvim_buf_set_name(r_buf, "bulk_rename")
+
+	api.nvim_create_autocmd("BufWipeout", {
+		buffer = r_buf,
+		callback = function() vim.wo.spell = false end,
+	})
 
 	api.nvim_create_autocmd("BufWriteCmd", {
 		buffer = r_buf,
@@ -679,6 +685,7 @@ function M.open(path)
 	vim.bo[buf].swapfile = false
 	vim.bo[buf].filetype = "fm"
 	vim.bo[buf].modifiable = false
+	vim.wo.spell = false
 
 	buf_set_state(buf, {
 		path = target_path,
