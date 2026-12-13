@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+command -v "i" &>/dev/null && i tlp
+systemctl enable tlp.service
+echo -e "\nSTART_CHARGE_THRESH_BAT0=70\nSTOP_CHARGE_THRESH_BAT0=91" \
+	| sudo tee -a /etc/tlp.conf
+sudo systemctl restart tlp

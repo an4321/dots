@@ -1,4 +1,4 @@
-# Notes
+# Configuration Notes
 
 ## git
 ```fish
@@ -13,18 +13,77 @@ bash -c "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ```
 
-- add the public key to github:
+* add the public key to github:
   1. go to github settings
   2. in the sidebar, click ssh and gpg keys
   3. click new ssh key or add ssh key
   4. paste this: `cat ~/.ssh/id_ed25519.pub`
   5. test connection: `ssh -T git@github.com`
 
-- to set remote origin:
+* to set remote origin:
   `git remote set-url origin git@github.com:name/repo.git`
 
-## firefox
-go to `about:config`
-- toggle alt menu: `ui.key.menuAccessKeyFocuses`
-- scale: `devPixelsPerPx`
-- gestures: `browser.gesture.swipe`
+## system
+
+### dont show boot loader
+```sh
+# grub
+sudoedit /etc/default/grub
+# change -> GRUB_TIMEOUT_STYLE=hidden
+
+# on debian
+sudo update-grub
+# on arch
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+# systemd-boot
+sudoedit /boot/loader/loader.conf or /efi/loader/loader.conf
+# change -> timeout 0
+```
+
+### disable hibernate
+```sh
+sudoedit /etc/systemd/logind.conf
+# add -> HandleLidSwitch=ignore
+```
+
+### auto login
+* [getty arch wiki](ahttps://wiki.archlinux.org/title/Getty)
+
+```sh
+# this
+sudo systemctl edit getty@tty1
+
+# or this
+sudo mkdir -p /etc/systemd/system/getty@tty1.service.d/
+sudo bash -c 'cat <<EOF >> /etc/systemd/system/getty@tty1.service.d/override.conf
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty -a user --noclear - $TERM
+EOF'
+
+# enabling it
+sudo systemctl enable getty@tty1.servic
+systemctl reboot
+```
+
+### big tty font
+```sh
+sudo pacman -S terminus-font
+
+ls /usr/share/kbd/consolefonts
+sudoedit /etc/vconsole.conf # FONT=ter-132n
+
+# should have this by default
+sudoedit /etc/mkinitcpio.conf
+# find HOOKS=(... keyboard keymap consolefont block ...) <- add consolefonts
+
+sudo mkinitcpio -P
+sudo reboot
+```
+
+### misc
+* firefox `about:config`
+  toggle alt menu: `ui.key.menuAccessKeyFocuses`
+  scale: `devPixelsPerPx`
+  gestures: `browser.gesture.swipe`

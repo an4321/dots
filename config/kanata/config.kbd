@@ -25,5 +25,5 @@
 	la (tap-hold-press 150 150 bspc lalt)
 	ra (tap-hold-press 150 150 ret rctl)
 	cap (tap-hold-press 150 150 esc (layer-toggle arrow))
-	lm (tap-hold-press 150 150 A-r (layer-toggle arrow))
+	lm (tap-hold-press 150 150 lmet (layer-toggle arrow))
 )

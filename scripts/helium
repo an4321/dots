@@ -6,14 +6,13 @@ set d "$HOME/.local/helium"
 mkdir -p $d
 
 set cmd "$d/helium-browser --password-store=basic --force-device-scale-factor=1.1"
-type -q appimage-run && set cmd "appimage-run $cmd"
 
 set desktopFile """[Desktop Entry]
 Version=1.0
 Type=Application
 Name=Helium
 GenericName=Web Browser
-Exec=$cmd %u
+Exec=helium %u
 Terminal=false
 Icon=helium
 Categories=Network;WebBrowser;
@@ -23,7 +22,7 @@ StartupWMClass=helium
 """
 
 switch $argv[1]
-	case "i" "install" "u" "update"
+	case "-d" "--download" "-i" "--install" "-u" "--update"
 		set url (curl -s "https://api.github.com/repos/imputnet/helium-linux/releases/latest" \
 			| grep -m 1 "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
 

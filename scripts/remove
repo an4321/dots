@@ -1,0 +1,24 @@
+#!/usr/bin/env fish
+
+if command -v "pacman" &>/dev/null
+	if test (count $argv) -eq 0
+		pacman -Qq | fzf -e --height=100% --preview='pacman -Qi {}' \
+			| xargs -r -o sudo pacman -R
+	else if test (count $argv) -gt 1 -a "$argv[1]" = "all"
+		sudo pacman -Rns $argv[2..-1]
+	else
+		sudo pacman -R $argv
+	end
+else if command -v "apt" &>/dev/null
+	if test (count $argv) -eq 0
+		apt list --installed 2>/dev/null | tail -n +2 | cut -d/ -f1 \
+			| fzf -e --height=100% --preview='apt-cache show {}' \
+			| xargs -r -o sudo apt remove
+	else if test (count $argv) -gt 1 -a "$argv[1]" = "all"
+		sudo apt autoremove --purge $argv[2..-1]
+	else
+		sudo apt remove $argv
+	end
+else
+	echo "error: unsupported distribution" >&2 && exit 1
+end

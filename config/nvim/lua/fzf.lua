@@ -272,7 +272,7 @@ function M.files()
 		source
 			.. " | "
 			.. fzf_cmd(
-				"--multi --preview-window=right:55% "
+				"--multi --preview-window=right:55% --header='<c-o> to xdg-open' "
 					.. [[--preview='sh -c "if [ -d {} ]; then ls -goAh --group-directories-first --color=always {}; else cat {} 2>/dev/null; fi"']]
 					.. " --bind=" .. fn.shellescape("ctrl-o:execute-silent(xdg-open {} 2>/dev/null)")
 			),

@@ -25,11 +25,11 @@ end
 switch "$argv"
 	case ""
 		exec nvim .
-	case "switch" "s"
+	case "--switch" "-s"
 		switch_nvim
-	case "download" "d"
+	case "--install" "-i" "--download" "-d" "--update" "-u"
 		switch_nvim "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz"
-	case "beta" "b"
+	case "--beta" "-b"
 		switch_nvim "https://github.com/neovim/neovim/releases/download/nightly/nvim-linux-x86_64.tar.gz"
 	case "*"
 		if set -q NVIM && test -n "$NVIM"

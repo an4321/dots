@@ -1,6 +1,6 @@
 * {
-	font: "JetBrainsMonoNerdFont 14.5";
-	bg: #1E2127DD;
+	font: "JetBrainsMonoNerdFont 14";
+	bg: #1E2127AA;
 	fg: #FFFFFF;
 	accent: #F9E2AF;
 }
@@ -24,8 +24,8 @@ window {
 
 mainbox {
 	enabled: true;
-	spacing: 10px;
-	padding: 10px;
+	spacing: 6px;
+	padding: 4px;
 	background-color: transparent;
 }
 

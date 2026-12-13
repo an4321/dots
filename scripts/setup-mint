@@ -1,0 +1,63 @@
+#!/usr/bin/env fish
+
+echo "0. Get Packages"
+sudo apt install -y kitty rofi wl-clipboard cliphist mpv \
+	zathura zathura-pdf-poppler zathura-djvu imagemagick
+
+echo "1. Configuring Settings"
+
+gsettings set org.cinnamon.desktop.wm.preferences button-layout ":close"
+gsettings set org.cinnamon.desktop.wm.preferences num-workspaces 4
+gsettings set org.cinnamon hotcorner-layout "['expo:true:0', 'scale:true:0', 'scale:false:0', 'desktop:false:0']"
+
+gsettings set org.cinnamon.gestures enabled true
+gsettings set org.cinnamon.gestures swipe-left-3 "'WORKSPACE_NEXT::follow'"
+gsettings set org.cinnamon.gestures swipe-right-3 "'WORKSPACE_PREVIOUS::follow'"
+gsettings set org.cinnamon.gestures swipe-up-3 "'TOGGLE_EXPO::follow'"
+gsettings set org.cinnamon.gestures swipe-down-3 "'TOGGLE_EXPO::follow'"
+
+gsettings set org.cinnamon panels-enabled "['1:0:bottom', '2:0:top']"
+gsettings set org.cinnamon panels-height "['1:40', '2:26']"
+
+echo "2. Configuring Keybinds"
+
+set WMS "org.cinnamon.desktop.keybindings.wm"
+gsettings set $WMS close "['<Alt>q']"
+set keys a s d f
+for n in (seq (count $keys))
+    set k $keys[$n]
+    gsettings set $WMS switch-to-workspace-$n "['<Alt>$k']"
+    gsettings set $WMS move-to-workspace-$n "['<Shift><Alt>$k']"
+end
+gsettings set org.cinnamon.desktop.keybindings.wm toggle-maximized "['<Alt>m']"
+gsettings set org.cinnamon.desktop.keybindings.media-keys screenshot "['<Alt>c', 'Print']"
+gsettings set org.cinnamon.desktop.keybindings.media-keys screensaver "['<Alt>z']"
+
+echo "3. Adding Custom Keybinds. This will wipe old binds."
+
+set SHORTCUTS \
+	"Kitty|kitty -1 $HOME/Desktop|<Alt>e" \
+	"Htop|kitty -1 htop|<Shift><Alt>p" \
+	"Nemo|nemo|<Shift><Alt>e" \
+	"Rofi|rofi -show run|<Alt>r" \
+	"Setbg|setbg|<Shift><Alt>r" \
+	"Helium|helium|<Alt>w" \
+	"Helium Incog|helium --incognito|<Shift><Alt>w"
+set BASE_SCHEMA org.cinnamon.desktop.keybindings
+set BASE_PATH /org/cinnamon/desktop/keybindings/custom-keybindings
+
+set ids
+for n in (seq (count $SHORTCUTS))
+	set parts (string split "|" $SHORTCUTS[$n])
+	set id "custom"(math $n - 1)
+	set -a ids "'$id'"
+
+	gsettings set "$BASE_SCHEMA.custom-keybinding:$BASE_PATH/$id/" name $parts[1]
+	gsettings set "$BASE_SCHEMA.custom-keybinding:$BASE_PATH/$id/" command $parts[2]
+	gsettings set "$BASE_SCHEMA.custom-keybinding:$BASE_PATH/$id/" binding "['$parts[3]']"
+end
+
+set list_str (string join ", " $ids)
+gsettings set $BASE_SCHEMA custom-list "[$list_str]"
+
+echo "Done!"

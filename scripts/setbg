@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 
-set state "$XDG_STATE_HOME/wall"
+set state "$HOME/.local/state/wall"
 
 function rand
 	test ! -d $argv && return 1
@@ -30,15 +30,23 @@ if command -v identify >/dev/null 2>&1
 end
 
 # set the wallpaper
-if string match -qi "*gnome*" "$XDG_CURRENT_DESKTOP"
+if string match -qi "*cinnamon*" "$XDG_CURRENT_DESKTOP"
+	if test "$portrait" = true
+		gsettings set org.cinnamon.desktop.background picture-options 'scaled'
+		gsettings set org.cinnamon.desktop.background primary-color '#000000'
+	else
+		gsettings set org.cinnamon.desktop.background picture-options 'zoom'
+	end
+	gsettings set org.cinnamon.desktop.background picture-uri "file://$wall"
+else if string match -qi "*gnome*" "$XDG_CURRENT_DESKTOP"
 	if test "$portrait" = true
 		gsettings set org.gnome.desktop.background picture-options 'scaled'
 		gsettings set org.gnome.desktop.background primary-color '#000000'
 	else
 		gsettings set org.gnome.desktop.background picture-options 'zoom'
 	end
-	gsettings set org.gnome.desktop.background picture-uri "$wall"
-	gsettings set org.gnome.desktop.background picture-uri-dark "$wall"
+	gsettings set org.gnome.desktop.background picture-uri "file://$wall"
+	gsettings set org.gnome.desktop.background picture-uri-dark "file://$wall"
 else if test -n "$WAYLAND_DISPLAY"
 	set old (pidof swaybg)
 	if test "$portrait" = true

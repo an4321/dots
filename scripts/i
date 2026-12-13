@@ -1,0 +1,43 @@
+#!/usr/bin/env fish
+
+function die; echo "error: $argv" >&2 && exit 1; end
+function confirm; read -P "$argv (y/N) " | string match -qr '^[Yy]$'; end
+
+function check_aur
+	test (count $argv) -gt 1 && die "too many arguments"
+	confirm "check the AUR for '$argv'" || exit
+
+	mkdir -p "$HOME/.cache/aur"
+
+	if test -d "$HOME/.cache/aur/$argv"
+		cd "$HOME/.cache/aur/$argv" && git pull
+	else
+		git clone "https://aur.archlinux.org/$argv.git" \
+			"$HOME/.cache/aur/$argv" || die "cloning"
+	end
+
+	cd "$HOME/.cache/aur/$argv" && makepkg -si --noconfirm
+end
+
+if command -v "pacman" &>/dev/null
+	if test -z "$argv"
+		set sel (pacman -Ssq | fzf -e --height 100 --preview "pacman -Si {}")
+		test -n "$sel" && sudo pacman -S --needed $sel
+	else if test "$argv" = "update" -o "$argv" = "u"
+		sudo pacman -Syu --noconfirm
+	else
+		sudo pacman -S --needed $argv
+		or check_aur $argv
+	end
+else if command -v "apt" &>/dev/null
+	if test -z "$argv"
+		set sel (apt-cache pkgnames | fzf -e --height 100 --preview "apt-cache show {}")
+		test -n "$sel" && sudo apt install -y $sel
+	else if test "$argv" = "update" -o "$argv" = "u"
+		sudo apt update -y && sudo apt upgrade -y
+	else
+		sudo apt install -y $argv
+	end
+else
+	die "unsupported distribution"
+end

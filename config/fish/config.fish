@@ -6,7 +6,7 @@ set -gx EDITOR nvim
 set -gx MANPAGER "nvim +Man!"
 set -gx FZF_DEFAULT_OPTS "--cycle --reverse --no-separator --scroll-off=3 --marker='* ' -m --bind='ctrl-space:toggle-preview,ctrl-h:backward-kill-word,ctrl-bs:backward-kill-word,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-v:toggle-all'"
 set -gx IGNORE "node_modules,.svelte-kit,__pycache__,.venv,.cache,.bun,.npm,.local/share"
-fish_hybrid_key_bindings
+set --global fish_key_bindings fish_hybrid_key_bindings
 
 bind H beginning-of-line
 bind L end-of-line
@@ -35,8 +35,3 @@ function __history_previous_command_arguments
 end
 bind --mode insert ! __history_previous_command
 bind --mode insert '$' __history_previous_command_arguments
-
-# start the compositor
-if status is-login && test "$(tty)" = "/dev/tty1"
-	exec uwsm start default
-end

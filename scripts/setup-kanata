@@ -1,0 +1,34 @@
+#!/bin/env fish
+# source https://github.com/jtroo/kanata/blob/main/docs/setup-linux.md
+command -v "kanata" &>/dev/null || i kanata
+
+sudo groupdel uinput 2>/dev/null
+sudo groupadd --system uinput
+sudo usermod -aG input $USER
+sudo usermod -aG uinput $USER
+sudo modprobe uinput
+
+# uinput device permissions
+echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinput"' \
+    | sudo tee /etc/udev/rules.d/99-input.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# create and enable a systemd daemon service
+mkdir -p ~/.config/systemd/user
+touch ~/.config/systemd/user/kanata.service
+echo """
+[Unit]
+Description=Kanata keyboard remapper
+Documentation=https://github.com/jtroo/kanata
+[Service]
+Environment=PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/bin
+Type=simple
+ExecStart=/bin/sh -c '/bin/kanata --cfg $HOME/.config/kanata/config.kbd'
+Restart=no
+[Install]
+WantedBy=default.target
+""" > ~/.config/systemd/user/kanata.service
+
+systemctl --user daemon-reload
+systemctl --user enable kanata.service
+echo -e "\033[0;31mDone. Reboot to apply changes.\033[0m"

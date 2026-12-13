@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+
+command -v "i" &>/dev/null && i ufw
+
+sudo systemctl enable ufw
+sudo systemctl start ufw
+
+sudo ufw default allow outgoing
+sudo ufw default deny incoming
+
+sudo ufw enable
+sudo ufw status verbose
