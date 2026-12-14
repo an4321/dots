@@ -44,3 +44,6 @@ alias grm="git rm --cached --ignore-unmatch"
 alias gl='git log --graph --all \
 	--pretty=format:"%C(magenta)%h %C(white) %an  %ar%C(blue)  %D%n%s%n"'
 alias lines="git ls-files | xargs cat | wc -l"
+
+alias px="pnpx"
+alias pr="pnpm run"
