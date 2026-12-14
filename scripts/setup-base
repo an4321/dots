@@ -8,7 +8,7 @@ if command -v "apt" &>/dev/null; then
 		wget fastfetch lazygit unzip gnupg tree-sitter-cli
 
 	mkdir -p ~/.local/bin
-	check "fdfind" && ln -sf "$(which fdfind)" ~/.local/bin/fd
+	command -v "fd" &>/dev/null || ln -sf "$(which fdfind)" ~/.local/bin/fd
 
 elif command -v "dnf" &>/dev/null; then
 	sudo dnf install -y curl fish fzf fd-find ripgrep \
