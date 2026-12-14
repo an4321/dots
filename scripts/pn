@@ -1,0 +1,32 @@
+#!/usr/bin/env fish
+
+echo under construction && exit 1
+
+function confirm; read -P "$argv (y/N) " | string match -qr '^[Yy]$'; end
+
+function get_node
+	test -e ~/.local/node-old && command rm -rf ~/.local/node-old
+	test -e ~/.local/node && mv ~/.local/node ~/.local/node-old
+
+	set url "https://nodejs.org"
+	set latest (curl $url"/dist/latest/" \
+		| grep -o '"[^"]*"' | cut -d '"' -f 2 | grep "linux-x64.tar.gz")
+
+	set name (basename $latest)
+	echo "getting $name"
+	wget $url$latest && tar xzf $name && rm -rf $name
+
+	mv node* "$HOME/.local/node"
+end
+
+function binlink
+	# link: pnpm pnpx px pr [bin...]
+end
+
+if test "$argv" = "update" -o "$argv" = "setup"
+	confirm "get / update node" && get_node
+	confirm "get / update pnpm" && npm install -g pnpm
+	binlink
+else
+	exec pnpm $argv
+end
