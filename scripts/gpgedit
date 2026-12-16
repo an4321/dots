@@ -18,8 +18,7 @@ set temp_file "$(mktemp).$(basename $file)"
 gpg --batch --passphrase "$pass" --decrypt "$file" > "$temp_file" 2>/dev/null
 or die "decryption failed"
 
-type -q e && e "$temp_file" || $EDITOR "$temp_file"
-shred -uz "$file"
+$EDITOR "$temp_file" && shred -uz "$file"
 
 gpg --batch --symmetric --cipher-algo AES256 --passphrase "$pass" --output "$file" "$temp_file"
 echo "file saved" && shred -uz "$temp_file"
