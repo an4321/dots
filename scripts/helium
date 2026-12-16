@@ -3,9 +3,13 @@
 function confirm; read -P "$argv (y/N) " | string match -qr '^[Yy]$'; end
 
 set d "$HOME/.local/helium"
+set app_dir "$d/app"
+set old_dir "$d/app-old"
+set archive "$d/helium.tar.xz"
+
 mkdir -p $d
 
-set cmd "$d/helium-browser --password-store=basic --force-device-scale-factor=1.1"
+set cmd "$app_dir/chrome --password-store=basic --force-device-scale-factor=1.1"
 
 set desktopFile """[Desktop Entry]
 Version=1.0
@@ -23,15 +27,31 @@ StartupWMClass=helium
 
 switch $argv[1]
 	case "-d" "--download" "-i" "--install" "-u" "--update"
-		set url (curl -s "https://api.github.com/repos/imputnet/helium-linux/releases/latest" \
-			| grep -m 1 "browser_download_url.*x86_64.AppImage" | cut -d '"' -f 4)
+		set url (curl -fsSL "https://api.github.com/repos/imputnet/helium-linux/releases/latest" \
+			| grep -m 1 "browser_download_url.*x86_64_linux\.tar\.xz\"" | cut -d '"' -f 4)
 
-		if test -f $d/helium-browser
-			command rm -rf $d/helium-browser-old
-			mv $d/helium-browser $d/helium-browser-old
+		if test -z "$url"
+			echo "Error: Could not find x86_64_linux.tar.xz release URL." >&2
+			exit 1
 		end
-		curl -L "$url" -o "$d/helium-browser"
-		command chmod +x $d/helium-browser
+
+		curl -fL "$url" -o "$archive"
+
+		set stage_dir "$d/stage"
+		command rm -rf $stage_dir
+		mkdir -p $stage_dir
+		tar -xf "$archive" -C "$stage_dir" --strip-components=1
+
+		if test -d $app_dir
+			command rm -rf $old_dir
+			mv $app_dir $old_dir
+		end
+
+		mv $stage_dir $app_dir
+		command rm -f "$archive"
+
+		test -f "$app_dir/chrome" && command chmod +x "$app_dir/chrome"
+		test -f "$app_dir/chrome-sandbox" && command chmod +x "$app_dir/chrome-sandbox"
 
 		if test ! -e ~/.local/share/applications/helium.desktop
 			mkdir -p ~/.local/share/applications
@@ -39,8 +59,8 @@ switch $argv[1]
 		end
 
 		if test ! -e ~/.local/share/icons/helium.png
-			mkdir -p  ~/.local/share/icons
-			curl -sL -o ~/.local/share/icons/helium.png \
+			mkdir -p ~/.local/share/icons
+			curl -fsSL -o ~/.local/share/icons/helium.png \
 				'https://github.com/imputnet/helium/blob/main/resources/branding/app_icon/raw.png?raw=true'
 		end
 
